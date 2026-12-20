@@ -1,0 +1,19 @@
+POWER BI BUILD GUIDE (about 20 minutes)
+1. Power BI Desktop -> Get data -> Text/CSV -> load all 5 CSVs from outputs/powerbi/.
+2. Model view -> relationships (single direction, many-to-one):
+     fact_orders[supplier]      -> dim_supplier[supplier]
+     fact_orders[item_category] -> dim_category[item_category]
+     fact_orders[order_date]    -> dim_date[date]
+   Select dim_date -> Mark as date table -> column 'date'.
+3. Create the measures in dax_measures.txt.
+4. Page 1 'Overview': 7 Card visuals (Total Orders, Total Spend, Negotiated Savings, Avg Lead Time,
+   Defect Rate %, Compliance Rate %, Cancellation Rate %); slicers for supplier, item_category, year.
+5. Page 2 'Supplier Scorecard': Table of dim_supplier (rank, supplier, cost/quality/logistics score,
+   final_score, tier) with conditional formatting on final_score; clustered bar of final_score by supplier;
+   clustered column of the three pillar scores.
+6. Page 3 'Trends': line + clustered column chart, X = dim_date[quarter], columns = Total Spend,
+   line = Defect Rate %; line chart of Avg Lead Time and Lead Time Std Dev by quarter;
+   line chart of Compliance Rate % by quarter with legend = supplier.
+7. Page 4 'Sensitivity': matrix from scenario_ranks (rows = supplier, columns = scenario, values = rank).
+8. Check: the Overview cards must equal the KPI_Summary sheet of Supplier_Evaluation_Report.xlsx.
+9. Save as Supplier_Evaluation_Dashboard.pbix and take screenshots for the GitHub README.

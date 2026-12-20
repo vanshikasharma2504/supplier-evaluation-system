@@ -1,0 +1,15 @@
+// ===== DAX measures: create in Power BI (Modeling -> New measure) on table fact_orders =====
+Total Orders = COUNTROWS(fact_orders)
+Total Spend = SUM(fact_orders[spend])
+Negotiated Savings = SUM(fact_orders[savings_value])
+Avg Savings % = AVERAGE(fact_orders[savings_pct])
+Avg Lead Time (days) = CALCULATE(AVERAGE(fact_orders[lead_time_days]), fact_orders[is_ops] = 1)
+Lead Time Std Dev = CALCULATE(STDEV.S(fact_orders[lead_time_days]), fact_orders[is_ops] = 1)
+Defect Rate % = DIVIDE(SUM(fact_orders[defect_units_valid]), SUM(fact_orders[defect_qty_valid])) * 100
+Compliance Rate % = DIVIDE(CALCULATE(COUNTROWS(fact_orders), fact_orders[compliance] = "Yes"), [Total Orders]) * 100
+Cancellation Rate % = AVERAGE(fact_orders[is_cancelled]) * 100
+Fulfilment Rate % = AVERAGE(fact_orders[is_delivered]) * 100
+Spend QoQ % =
+VAR cur = [Total Spend]
+VAR prev = CALCULATE([Total Spend], DATEADD(dim_date[date], -1, QUARTER))
+RETURN DIVIDE(cur - prev, prev) * 100

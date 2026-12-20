@@ -1,0 +1,26 @@
+scenario,supplier,final_score,rank
+Base case,Alpha_Inc,77.903,1
+Base case,Gamma_Co,66.032,2
+Base case,Epsilon_Group,56.331,3
+Base case,Beta_Supplies,27.169,4
+Base case,Delta_Logistics,19.156,5
+Balanced,Alpha_Inc,75.992,1
+Balanced,Gamma_Co,65.197,2
+Balanced,Epsilon_Group,51.867,3
+Balanced,Beta_Supplies,25.687,4
+Balanced,Delta_Logistics,21.285,5
+Cost-focused,Alpha_Inc,76.679,1
+Cost-focused,Gamma_Co,51.312,2
+Cost-focused,Epsilon_Group,45.982,3
+Cost-focused,Delta_Logistics,30.271,4
+Cost-focused,Beta_Supplies,25.141,5
+Quality-focused,Alpha_Inc,83.636,1
+Quality-focused,Epsilon_Group,69.721,2
+Quality-focused,Gamma_Co,68.538,3
+Quality-focused,Beta_Supplies,31.615,4
+Quality-focused,Delta_Logistics,12.771,5
+Delivery-focused,Gamma_Co,78.203,1
+Delivery-focused,Alpha_Inc,68.654,2
+Delivery-focused,Epsilon_Group,43.289,3
+Delivery-focused,Beta_Supplies,21.229,4
+Delivery-focused,Delta_Logistics,18.313,5

@@ -50,6 +50,31 @@ A weighted vendor-ranking framework that scores suppliers on **cost, quality and
 - Suppliers differ **significantly** in defect rate and compliance (p < 0.05).
 - Lead time, savings, price and cancellations are **not** significantly different between suppliers, so gaps on those metrics are only indicative.
 
+## Power BI Dashboard
+File: [`powerbi/Supplier_Evaluation_Dashboard.pbix`](powerbi/Supplier_Evaluation_Dashboard.pbix). Open it in Power BI Desktop, which is free.
+
+**Page 1: Overview**
+- KPI cards: Total Orders (777), Total Spend (45.37M), Negotiated Savings (3.93M), Avg Lead Time (10.73 days), Defect Rate (6.75%), Compliance Rate (82.37%), Cancellation Rate (8.11%)
+- Supplier ranking: final weighted score by supplier (bar chart)
+- Quarterly spend (columns) with defect rate (line). 2024Q1 is excluded because it holds only one order.
+
+**Page 2: Supplier Scorecard**
+- Scorecard table sorted by rank: cost, quality and logistics pillar scores, final score and tier
+- Sensitivity matrix: each supplier's rank under the 5 weighting scenarios
+
+**DAX measures**
+```DAX
+Total Orders        = COUNTROWS(Clean_Data)
+Total Spend         = SUM(Clean_Data[spend])
+Negotiated Savings  = SUM(Clean_Data[savings_value])
+Avg Lead Time       = CALCULATE(AVERAGE(Clean_Data[lead_time_days]), Clean_Data[is_cancelled] = 0)
+Defect Rate %       = VAR t = FILTER(Clean_Data, Clean_Data[is_cancelled] = 0 && NOT ISBLANK(Clean_Data[defective_units]))
+                      RETURN DIVIDE(SUMX(t, Clean_Data[defective_units]), SUMX(t, Clean_Data[quantity])) * 100
+Compliance Rate %   = DIVIDE(CALCULATE(COUNTROWS(Clean_Data), Clean_Data[compliance] = "Yes"), COUNTROWS(Clean_Data)) * 100
+Cancellation Rate % = AVERAGE(Clean_Data[is_cancelled]) * 100
+```
+Every card value matches the Python notebook output.
+
 ## Visuals
 | | |
 |---|---|
@@ -58,19 +83,23 @@ A weighted vendor-ranking framework that scores suppliers on **cost, quality and
 
 ## Repository Structure
 ```
-├── Supplier_Evaluation_System.ipynb      # full analysis notebook
-├── Procurement_KPI_Analysis_Dataset.csv  # dataset
-├── images/                               # charts and dashboard
+├── Supplier_Evaluation_System.ipynb        # full analysis notebook (already run)
+├── Procurement_KPI_Analysis_Dataset.csv    # dataset
+├── images/                                 # charts and KPI dashboard (PNG)
 ├── outputs/
-│   ├── Supplier_Evaluation_Report.xlsx   # Excel report with native charts
-│   └── powerbi/                          # star-schema CSVs, DAX measures, build guide
+│   ├── Supplier_Evaluation_Report.xlsx     # Excel report with native charts
+│   ├── supplier_scorecard.csv
+│   └── sensitivity.csv
+├── powerbi/
+│   ├── Supplier_Evaluation_Dashboard.pbix  # Power BI dashboard
+│   └── data_model/                         # star-schema CSVs, DAX measures, build guide
 └── README.md
 ```
 
 ## How to Run
 1. Open the notebook in **Google Colab** and upload the CSV when prompted. In **Jupyter**, keep the CSV in the same folder as the notebook.
 2. Run all cells. All outputs are saved to `outputs/`.
-3. For Power BI, load `outputs/powerbi/*.csv` into Power BI Desktop and follow `POWERBI_BUILD_GUIDE.txt`.
+3. Open `powerbi/Supplier_Evaluation_Dashboard.pbix` in Power BI Desktop to see the dashboard.
 
 ## Tech Stack
 Python (Pandas, NumPy, SciPy, Matplotlib, Seaborn), Excel (XlsxWriter), Power BI (DAX)

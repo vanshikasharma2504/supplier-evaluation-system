@@ -1,0 +1,26 @@
+scenario,supplier,final_score,rank
+Base case,Alpha_Inc,77.90314683585831,1
+Base case,Gamma_Co,66.03235966023452,2
+Base case,Epsilon_Group,56.330616759672566,3
+Base case,Beta_Supplies,27.169102985044365,4
+Base case,Delta_Logistics,19.15638461538461,5
+Balanced,Alpha_Inc,75.99207948631904,1
+Balanced,Gamma_Co,65.19726924381715,2
+Balanced,Epsilon_Group,51.867041436847416,3
+Balanced,Beta_Supplies,25.68701562343464,4
+Balanced,Delta_Logistics,21.284871794871787,5
+Cost-focused,Alpha_Inc,76.67927931291965,1
+Cost-focused,Gamma_Co,51.31180552776508,2
+Cost-focused,Epsilon_Group,45.982233225145436,3
+Cost-focused,Delta_Logistics,30.270923076923076,4
+Cost-focused,Beta_Supplies,25.14116346847373,5
+Quality-focused,Alpha_Inc,83.63634888447606,1
+Quality-focused,Epsilon_Group,69.721342728148,2
+Quality-focused,Gamma_Co,68.53763090948665,3
+Quality-focused,Beta_Supplies,31.615365069873537,4
+Quality-focused,Delta_Logistics,12.770923076923074,5
+Delivery-focused,Gamma_Co,78.2032034915885,1
+Delivery-focused,Alpha_Inc,68.65447734321232,2
+Delivery-focused,Epsilon_Group,43.28884971482061,3
+Delivery-focused,Beta_Supplies,21.229404275013774,4
+Delivery-focused,Delta_Logistics,18.31276923076922,5
